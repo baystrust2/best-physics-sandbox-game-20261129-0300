@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🧱 TUMBLEWORKS <span>physics sandbox</span></div>
+    <div class="presets" id="presets"></div>
+    <div class="world">
+      <label>Gravity <input id="gravity" type="range" min="0" max="200" value="100"><span id="gravityVal">1.0×</span></label>
+      <label>Wind <input id="wind" type="range" min="-100" max="100" value="0"><span id="windVal">0</span></label>
+      <button id="btnPause" title="Pause / resume (Space)">⏸ Pause</button>
+      <button id="btnSlow" title="Slow motion">🐢 ¼×</button>
+      <button id="btnSound" title="Sound on / off">🔊</button>
+      <button id="btnClear" title="Clear the yard (C)">🗑 Clear</button>
+    </div>
+  </header>
+
+  <aside id="toolbar">
+    <div class="tb-section"><h3>Tools</h3><div id="tools" class="grid"></div></div>
+    <div class="tb-section"><h3>Spawn</h3><div id="shapes" class="grid"></div></div>
+    <div class="tb-section"><h3>Material</h3><div id="materials" class="grid"></div></div>
+    <div class="tb-section"><h3>Challenges</h3><div id="challenges" class="list"></div></div>
+    <div class="tb-section stats">
+      <div>Parts <b id="statBodies">0</b></div>
+      <div>FPS <b id="statFps">60</b></div>
+      <div>Impacts <b id="statImpacts">0</b></div>
+      <div>Chaos <b id="statChaos">0</b></div>
+    </div>
+    <p class="hint">Drag parts with Grab. Weld two parts to bolt them. Build a tower, then Blast it. Keys: 1–7 spawn · G grab · W weld · P pin · E erase · B blast · Space pause · C clear.</p>
+  </aside>
+
+  <main id="stage">
+    <canvas id="game" width="1280" height="800" aria-label="Tumbleworks physics sandbox: build with parts, knock structures down"></canvas>
+    <div id="banner" class="hidden"></div>
+    <div id="challengeCard" class="hidden">
+      <h2 id="chTitle"></h2>
+      <p id="chDesc"></p>
+      <div id="chProgress"></div>
+      <div class="ch-row">
+        <span id="chStars">☆☆☆</span>
+        <button id="chReset">↻ Reset</button>
+        <button id="chClose">✕ Free play</button>
+      </div>
+    </div>
+    <div id="toast" class="hidden"></div>
+  </main>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
